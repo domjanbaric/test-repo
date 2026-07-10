@@ -1,0 +1,26 @@
+name: promotion-source
+on:
+  pull_request:
+    branches: [staging, main]
+
+jobs:
+  promotion-source:
+    name: Promotion source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR comes from the tier below
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$BASE_REF" in
+          "staging") expected="dev" ;;
+          "main") expected="staging" ;;
+          *) echo "unguarded base $BASE_REF"; exit 0 ;;
+          esac
+          if [[ "$HEAD_REF" == hotfix/* && "$BASE_REF" == "main" ]]; then
+            echo "hotfix path — allowed"; exit 0
+          fi
+          if [[ "$HEAD_REF" != "$expected" ]]; then
+            echo "PRs to $BASE_REF must come from $expected (got $HEAD_REF)"; exit 1
+          fi

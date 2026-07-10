@@ -1,0 +1,8 @@
+# CODEOWNERS — required reviewers for sensitive paths.
+#
+# Fill in owners per path. Sensitive-path ownership is captured in the project's
+# Technical Architecture artifact ("Repository & Branching" section); mirror it here.
+# Examples:
+# /.github/          @your-org/admins
+# /migrations/       @your-org/db-owners
+# /src/auth/         @your-org/security

@@ -1,0 +1,20 @@
+name: branch-name
+on:
+  pull_request:
+    branches: [dev]
+
+jobs:
+  branch-name:
+    name: Branch name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check head branch matches naming convention
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [[ "$HEAD_REF" == dependabot/* ]]; then
+            echo "dependabot branch — exempt"; exit 0
+          fi
+          if [[ ! "$HEAD_REF" =~ ^(feat|fix|chore|hotfix)/[a-z0-9._-]+$ ]]; then
+            echo "Branch '$HEAD_REF' must match ^(feat|fix|chore|hotfix)/[a-z0-9._-]+$"; exit 1
+          fi
