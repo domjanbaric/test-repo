@@ -1,0 +1,21 @@
+# Version control & CI
+.git
+.github
+.gitignore
+
+# Python caches & virtual envs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Tooling / editor noise
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Docs
+README.md
